@@ -9,12 +9,12 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "contracts")
+@Table(name = "subscriptions")
 @NoArgsConstructor
-public class ContractEntity {
+public class SubscriptionEntity {
     @Id
     @GeneratedValue
-    private Long id;
+    private Integer id;
     @Getter
     @NotBlank
     private String msisdn;
@@ -26,7 +26,7 @@ public class ContractEntity {
     @Setter
     private LocalDateTime lastUpdated;
 
-    public ContractEntity(String msisdn, Boolean hasActiveService) {
+    public SubscriptionEntity(String msisdn, Boolean hasActiveService) {
         this.msisdn = msisdn;
         this.hasActiveService = hasActiveService;
         this.lastUpdated = LocalDateTime.now();

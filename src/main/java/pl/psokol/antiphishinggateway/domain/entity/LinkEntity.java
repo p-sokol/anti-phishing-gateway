@@ -20,7 +20,7 @@ import java.util.Map;
 public class LinkEntity{
     @Id
     @GeneratedValue
-    private Long id;
+    private Integer id;
     @Getter
     @NotBlank
     private String url;
