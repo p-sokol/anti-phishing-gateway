@@ -35,16 +35,24 @@ public class RegistrationSmsHandler implements SmsHandler {
 
     @Override
     public void handle(SmsMessage smsMessage) {
-        var sender = smsMessage.sender();
-        if (smsMessage.sender().trim().equals(registrationNumber)) {
-            if (smsMessage.message().trim().equals(registerMessage)) register(sender);
-            else if (smsMessage.message().trim().equals(unregisterMessage)) unregister(sender);
-            else log.info("Invalid registration message from MSISDN: {}", sender);
-        } else if (next != null) next.handle(smsMessage);
+        var sender = smsMessage.sender().trim();
+        var message = smsMessage.message().trim();
+
+        if (!sender.equals(registrationNumber)) {
+            if (next != null) next.handle(smsMessage);
+            return;
+        }
+
+        switch(message) {
+            case String m when m.equals(registerMessage) -> register(sender);
+            case String m when m.equals(unregisterMessage) -> unregister(sender);
+            default -> log.info("Invalid registration message from MSISDN: {}", sender);
+        }
     }
 
     protected void register(String msisdn) {
         var subscription = repository.findByMsisdn(msisdn);
+
         subscription.ifPresentOrElse(subscriptionEntity ->  {
             var serviceStatus = subscriptionEntity.getHasActiveService();
             if (!serviceStatus) activateService(subscriptionEntity);
@@ -54,6 +62,7 @@ public class RegistrationSmsHandler implements SmsHandler {
 
     protected void unregister(String msisdn) {
         var subscription = repository.findByMsisdn(msisdn);
+
         subscription.ifPresentOrElse(subscriptionEntity -> {
             var serviceStatus = subscriptionEntity.getHasActiveService();
             if (serviceStatus) deactivateService(subscriptionEntity);
