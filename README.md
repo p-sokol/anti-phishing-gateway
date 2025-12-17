@@ -2,7 +2,7 @@ Wypchnięcie obrazu
 
 ```shell
 
-docker tag fe3de7113e80 ptrskx/anti-phishing-gateway:latest
+docker tag d62f92d23658 ptrskx/anti-phishing-gateway:latest
 docker push ptrskx/anti-phishing-gateway:latest
 ```
 
@@ -10,7 +10,7 @@ Uruchomienie
 ```shell
 
 docker pull psokol/anti-phishing-gateway:latest
-docker run -d -p 8080:8080 --mount destination=/data psokol/anti-phishing-gateway
+docker run -d -p 8080:8080 -v "${PWD}/data:/app/data" ptrskx/anti-phishing-gateway:latest
 ```
 
 Uruchomienie lokalnie
