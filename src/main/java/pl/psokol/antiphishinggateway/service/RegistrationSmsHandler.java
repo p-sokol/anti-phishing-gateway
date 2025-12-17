@@ -4,7 +4,6 @@ import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.kafka.common.protocol.types.Field;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -36,9 +35,10 @@ public class RegistrationSmsHandler implements SmsHandler {
     @Override
     public void handle(SmsMessage smsMessage) {
         var sender = smsMessage.sender().trim();
+        var recipient = smsMessage.recipient().trim();
         var message = smsMessage.message().trim();
 
-        if (!sender.equals(registrationNumber)) {
+        if (!recipient.equals(registrationNumber)) {
             if (next != null) next.handle(smsMessage);
             return;
         }

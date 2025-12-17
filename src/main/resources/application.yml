@@ -19,7 +19,7 @@ spring:
     hibernate:
       ddl-auto: update
   kafka:
-    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+#    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
     consumer:
       key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
       value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
@@ -31,4 +31,5 @@ spring:
 app:
   kafka:
     source-topic: ${KAFKA_SOURCE_TOPIC:sms-source}
+    filtered-topic: ${KAFKA_FILTERED_TOPIC:filtered-sms-sink}
     group-id: ${KAFKA_GROUP_ID:antifishing-gateway}
