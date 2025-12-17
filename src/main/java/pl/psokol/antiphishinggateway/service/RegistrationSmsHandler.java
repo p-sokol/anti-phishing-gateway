@@ -42,7 +42,6 @@ public class RegistrationSmsHandler implements SmsHandler {
             if (next != null) next.handle(smsMessage);
             return;
         }
-
         switch(message) {
             case String m when m.equals(registerMessage) -> register(sender);
             case String m when m.equals(unregisterMessage) -> unregister(sender);
