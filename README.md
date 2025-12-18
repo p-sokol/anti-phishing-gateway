@@ -10,13 +10,8 @@ Uruchomienie
 ```shell
 
 docker pull psokol/anti-phishing-gateway:latest
-docker run -d -p 8080:8080 -v "${PWD}/data:/app/data" ptrskx/anti-phishing-gateway:latest
-```
-
-Uruchomienie lokalnie
-```shell
-
-docker run -d -p 8080:8080 --mount destination=/data fe3de7113e80
+docker run -d --name phishing-gateway -p 8080:8080 -v "${PWD}/data:/app/data" ptrskx/anti-phishing-gateway:latest
+docker logs -f phishing-gateway
 ```
 
 Założenia:
