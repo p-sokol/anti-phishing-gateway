@@ -1,0 +1,54 @@
+@startuml
+!theme spacelab
+skinparam componentStyle rectangle
+
+package "Anti Phishing Gateway" {
+
+  [Kafka Topic: sms-in] --> SmsConsumer
+
+'  component SmsConsumer <<Kafka Listener>>
+
+  package "Service Layer" {
+    component SmsHandler
+    component RegistrationSmsHandler
+    component UrlVerificationSmsHandler
+    component ForwardingSmsHandler
+    component SmsVerificationService
+  }
+
+  package "Domain Layer" {
+    component SubscriptionEntity
+    component LinkEntity
+    component SmsMessage
+    component Score
+    component ConfidenceLevel
+  }
+
+  package "Integration Layer" {
+    component EvaluateUriClient <<Feign>>
+    component EvaluateUriController <<Mock API>>
+  }
+
+  package "Persistence Layer" {
+    component SubscriptionRepository
+    component LinkRepository
+  }
+
+  SmsConsumer --> SmsHandler
+  SmsHandler --> RegistrationSmsHandler
+  SmsHandler --> UrlVerificationSmsHandler
+  SmsHandler --> ForwardingSmsHandler
+
+  UrlVerificationSmsHandler --> SmsVerificationService
+  SmsVerificationService --> EvaluateUriClient
+
+  SmsVerificationService --> LinkRepository
+  RegistrationSmsHandler --> SubscriptionRepository
+
+  EvaluateUriController --> EvaluateUriClient
+}
+
+[Kafka Topic: sms-safe] <-- ForwardingSmsHandler
+[Kafka Topic: sms-blocked] <-- ForwardingSmsHandler
+
+@enduml

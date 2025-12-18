@@ -22,7 +22,7 @@ import java.util.regex.Pattern;
 
 @Slf4j
 @Component
-@RequiredArgsConstructor
+@RequiredArgsConstructor(onConstructor = @__(@Autowired))
 public class UrlVerificationSmsHandler implements SmsHandler {
     private static final Pattern URL_PATTERN =
             Pattern.compile("(?i)\\b((?:https?://|www\\d{0,3}[.]|[a-z0-9.\\-]+[.][a-z]{2,4}/)(?:[^\\s()<>]+|\\(([^\\s()<>]+|(\\([^\\s()<>]+\\)))*\\))+(?:\\(([^\\s()<>]+|(\\([^\\s()<>]+\\)))*\\)|[^\\s`!()\\[\\]{};:'\".,<>?«»“”‘’]))");
@@ -92,6 +92,7 @@ public class UrlVerificationSmsHandler implements SmsHandler {
     }
 
     protected boolean checkConfidenceThreshold(Map<ThreatType, ConfidenceLevel> scores) {
+
         return scores.values().stream()
                 .anyMatch(confidenceLevel -> confidenceLevel.compareTo(confidenceThreshold) >= 0);
     }

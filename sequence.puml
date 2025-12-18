@@ -1,0 +1,36 @@
+@startuml
+!theme spacelab
+
+participant Kafka
+participant SmsConsumer
+participant SmsHandler
+participant UrlVerificationSmsHandler
+participant SmsVerificationService
+participant EvaluateUriClient
+participant LinkRepository
+participant ForwardingSmsHandler
+
+Kafka -> SmsConsumer : Incoming SMS
+SmsConsumer -> SmsHandler : handle(SmsMessage)
+
+SmsHandler -> UrlVerificationSmsHandler : canHandle()
+UrlVerificationSmsHandler -> SmsVerificationService : verifyUrls()
+
+loop for each URL
+  SmsVerificationService -> EvaluateUriClient : evaluate(url)
+  EvaluateUriClient --> SmsVerificationService : VerificationResponse
+end
+
+SmsVerificationService -> LinkRepository : save(LinkEntity)
+
+alt phishing detected
+  SmsVerificationService --> UrlVerificationSmsHandler : BLOCK
+  UrlVerificationSmsHandler -> ForwardingSmsHandler : block()
+  ForwardingSmsHandler -> Kafka : send to sms-blocked
+else safe
+  SmsVerificationService --> UrlVerificationSmsHandler : ALLOW
+  UrlVerificationSmsHandler -> ForwardingSmsHandler : forward()
+  ForwardingSmsHandler -> Kafka : send to sms-safe
+end
+
+@enduml
