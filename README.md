@@ -27,3 +27,5 @@ http://localhost:8080/swagger-ui/index.html#/sms-message-controller/postSmsMessa
 - Najpierw rejestrujemy numer do usługi np { "sender": "48790000789", "recipient": "666", "message": "START" }
 - Następnie testujemy filtrowanie { "sender": "48123", "recipient": "48790000789", "message": "https://www.m-bonk.pl.ng/personal-data" }
 - Logi aplikacji z opcją follow
+
+Dodałem jeszcze pull request.
